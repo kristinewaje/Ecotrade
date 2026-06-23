@@ -1,4 +1,4 @@
-# EcoTrade: Bottle of Points ♻️
+# EcoTrade: Bottle of Points 
 
 ## Project Overview
 
@@ -6,7 +6,7 @@ EcoTrade is an IoT-based smart recycling system designed to encourage proper pla
 
 The project combines hardware and software components to create an interactive recycling experience while promoting environmental awareness and sustainable practices.
 
-> **Project Status:** 🚧 In Development / Prototype Version  
+> **Project Status:**  In Development / Prototype Version  
 > This repository contains the current available version of the project. Some features, integrations, and system components are still being improved and are not yet finalized.
 
 ---
