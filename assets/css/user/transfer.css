@@ -1,0 +1,163 @@
+/* ===================================================
+   transfer.css — Page-specific styles for transfer.php
+   Base/global styles are in /assets/css/base.css
+   =================================================== */
+
+/* === Color Palette ===
+Deep Sage   : #96A78D
+Mint Sage   : #B6CEB4
+Pastel Green: #D9E9CF
+Soft Grey   : #F0F0F0
+Text Dark   : #37493C
+*/
+
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* === Container === */
+.transfer-container {
+  background: #E1EACD;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  max-width: 420px;
+  margin: 40px auto;
+  font-family: 'Segoe UI', sans-serif;
+  transition: transform 0.3s ease;
+}
+.transfer-container:hover {
+  transform: translateY(-4px);
+}
+.transfer-container h2 {
+  text-align: center;
+  color: #37493C;
+  margin-bottom: 22px;
+  font-weight: 700;
+  font-size: 28px;
+}
+.points-balance {
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 25px;
+  color: #5c6b58;
+}
+
+/* === Form Elements === */
+.transfer-label {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #37493C;
+}
+.transfer-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #B6CEB4;
+  border-radius: 12px;
+  font-size: 15px;
+  background-color: #fff;
+  color: #37493C;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+.transfer-input:focus {
+  border-color: #96A78D;
+  box-shadow: 0 0 0 3px rgba(150,167,141,0.2);
+  outline: none;
+}
+
+/* === Button === */
+.transfer-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #86A788, #B6CEB4);
+  color: #fff;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 30px;
+  transition: background 0.3s, transform 0.2s;
+}
+.transfer-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8ba080, #aac9a3);
+  transform: translateY(-2px);
+}
+.transfer-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* === Note === */
+.transfer-note {
+  font-size: 14px;
+  color: #5c6b58;
+  margin-top: 20px;
+  text-align: center;
+  line-height: 1.4;
+}
+.transfer-icon {
+  margin-right: 6px;
+  font-size: 18px;
+  vertical-align: middle;
+  color: #96A78D;
+}
+
+/* === Popup === */
+#transferMessageOverlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+#transferMessageOverlay.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+#transferMessagePopup {
+  background-color: #D9E9CF;
+  padding: 24px 32px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  max-width: 360px;
+  color: #37493C;
+  font-size: 16px;
+  text-align: center;
+  border: 1px solid #B6CEB4;
+}
+
+/* points-box (points display in header) */
+.points-box {
+  display: flex;
+  align-items: center;
+  background-color: #f8f8f8;
+  padding: 9px 30px;
+  margin: 0 15px;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px 0 #3cb37177, inset 0px -4px 8px 0 SeaGreen;
+  font-weight: bold;
+  font-size: 14px;
+  color: #D9E9CF;
+  gap: 6px;
+}
+.points-box:hover {
+  background-color: #f0efef;
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  .transfer-container {
+    padding: 28px 22px;
+  }
+}

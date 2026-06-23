@@ -1,0 +1,226 @@
+/* ===================================================
+   user_withdraw.css — Page-specific styles for user_withdraw.php
+   Base/global styles are in /assets/css/base.css
+   =================================================== */
+
+/* --- Animations --- */
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* --- Shared Card Styles --- */
+.card {
+  padding: 25px 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  opacity: 0; /* start hidden for animation */
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(199, 255, 220, 0.938);
+}
+
+/* --- Points Card --- */
+.points-card {
+  background: linear-gradient(135deg, #96A78D, #B6CEB4);
+  color: #D9E9CF;
+  text-align: center;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(154, 238, 182, 0.15), 0 0 15px rgba(223, 250, 233, 0.2);
+  animation: float 4s ease-in-out infinite, fadeInUp 0.8s ease-out forwards;
+}
+
+.points-card h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.points-card .points-number {
+  display: block;
+  font-size: 48px;
+  font-weight: bold;
+  margin-top: 12px;
+  color: #5D866C;
+}
+
+/* --- Info Card --- */
+.info-card {
+  background: linear-gradient(135deg, #B6CEB4, #D9E9CF);
+  color: #3A6F43;
+  animation: slideInLeft 0.8s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.info-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.info-card p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* --- Form Card --- */
+.form-card {
+  background: #D9E9CF;
+  animation: slideInRight 0.8s ease-out forwards;
+  animation-delay: 0.4s;
+}
+
+/* Alerts */
+#alertMessage {
+  color: #D94343;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #3A6F43;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #B6CEB4;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  color: #3A6F43;
+  border-color: #59AC77;
+  box-shadow: 0 0 10px rgba(89,172,119,0.3);
+}
+
+/* Suggested Amount Buttons */
+.amount-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.amount-btn {
+  flex: 1 1 calc(33% - 12px);
+  text-align: center;
+  padding: 12px 0;
+  border-radius: 12px;
+  border: 2px solid #96A78D;
+  background: #fff;
+  color: #3A6F43;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.amount-btn:hover {
+  background: #B6CEB4;
+  color: #fff;
+  border-color: #59AC77;
+}
+
+.amount-btn.selected {
+  background: #59AC77;
+  color: #fff;
+  border-color: #59AC77;
+}
+
+/* Withdraw Button */
+#withdrawBtn {
+  width: 100%;
+  padding: 16px;
+  background: #59AC77;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+#withdrawBtn:hover {
+  background: #3A6F43;
+  box-shadow: 0 6px 15px rgba(241, 227, 227, 0.301);
+}
+
+/* --- Layout Containers --- */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+}
+
+.row .card {
+  flex: 1;
+}
+
+/* --- Responsive Adjustments --- */
+@media screen and (max-width: 992px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .info-card, .form-card {
+    animation: fadeInUp 0.8s ease-out forwards !important;
+  }
+
+  .amount-btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .points-card .points-number {
+    font-size: 36px;
+  }
+
+  .points-card h2 {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}

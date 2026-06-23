@@ -1,0 +1,728 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a,
+a:hover,
+a::before,
+a::after,
+a:hover::before,
+a:hover::after {
+  transition: all 0.4s ease-in-out;
+}
+
+::-webkit-scrollbar {
+  width: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background: MediumSpringGreen;
+}
+
+::-webkit-scrollbar-thumb {
+  background: MediumSeaGreen;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(79, 129, 101);
+}
+
+body,
+html {
+  font-family: "Poppins", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-size: 12pt;
+  font-weight: 400;
+  color: black;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  background:#a2af97;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; 
+  overflow-y: auto;   
+}
+
+
+
+.dashboard-river {
+  position: relative;
+  display: flex;
+  
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.dashboard-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 95%;
+  height: 90%;
+  background:#18230F;
+  box-shadow: 0 20px 40px 0 SeaGreen, inset 0px -10px 17px 1px MediumSeaGreen;
+  overflow: hidden;
+  border-radius: 25px;
+  z-index: 998;
+}
+
+.dashboard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.ui-row-1 {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: auto;
+  padding: 35px 30px 25px 30px;
+}
+
+.logo-comp {
+  position: relative;
+  left: 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  transition: all 0.4s ease-in-out;
+}
+
+.logo-comp:hover {
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+}
+
+.logo-comp > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 100px;
+  background: #537D5D;
+  box-shadow: 0 5px 15px 0 #73946B, inset 0px -6px 12px 0px SeaGreen;
+  transition: all 0.4s ease-in-out;
+  position: relative; /* Added relative position here */
+}
+
+.logo-comp > div > svg {
+  fill: white;
+  width: 70%;
+  height: 70%;
+  filter: drop-shadow(1px 1px 0px SeaGreen);
+  transition: all 0.4s ease-in-out;
+}
+
+.logo-comp p {
+  letter-spacing: 3px;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  margin-left: 12px;
+  padding: 0;
+  color:  #9EBC8A;
+  transition: all 0.4s ease-in-out;
+}
+
+.logo-comp:hover > p {
+  color: rgb(3, 66, 17);
+  transition: all 0.4s ease-in-out;
+}
+
+.logo-comp:hover > div > svg {
+  fill: rgb(3, 66, 17);
+  filter: unset;
+  transition: all 0.4s ease-in-out;
+}
+
+.ui-row-2 {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;   /* Sidebar stays at top */
+  justify-content: center;   /* Center the table content */
+  gap: 40px;                  /* Adjust space between sidebar and table */
+  width: 100%;
+  height: auto;
+  padding: 10px 30px;
+}
+
+
+.left-sidebar a {
+  display: block;
+  text-decoration: none;
+}
+
+.left-sidebar {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  align-self: flex-start;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  background: #AEC8A4;
+  padding: 15px 10px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.left-sidebar > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background: #1C352D;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 7px 14px 0 #3cb37199, inset 0px -5px 7px 0px rgb(40, 122, 77);
+}
+
+.left-sidebar > div > svg,
+.left-sidebar > div > a > svg {
+  fill: #A3DC9A;
+  width: 25px;
+  height: auto;
+}
+
+.left-sidebar > div:hover > svg,
+.left-sidebar > div:hover > a > svg {
+  fill: #67AE6E;
+}
+
+.left-sidebar > div:last-of-type {
+  margin-bottom: unset;
+}
+
+.left-sidebar > div:hover {
+  cursor: pointer;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 16px 0 #3cb371dd, inset 0px -5px 9px 0px MediumSeaGreen;
+  border: 1px solid MediumSpringGreen;
+}
+
+.left-sidebar > div > svg {
+  fill: SeaGreen;
+  width: 25px;
+  height: auto;
+}
+
+.left-sidebar > div:active {
+  transform: scale(0.92);
+}
+
+.left-sidebar > div:hover > svg {
+  fill: rgb(3, 66, 17);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  
+}
+
+.main-container {
+  display: flex;
+}
+
+
+@media (max-width: 1363px) {
+  .ui-row-2 {
+    flex-direction: column;
+  }
+  
+  .left-sidebar {
+    width: 100%;
+    z-index: 999;
+    flex-direction: row;
+    border-radius: 0px 0px 20px 20px;
+    justify-content: space-evenly;
+    top: 0px;
+    padding: 20px 0px;
+    box-shadow: 0 10px 20px 0 #2e8b57aa, inset 0px -7px 9px 0px SeaGreen;
+    border: 1px solid MediumSpringGreen;
+  }
+  .left-sidebar > div,
+  .left-sidebar > div:last-of-type {
+    margin-bottom: 8px;
+  }
+}
+
+
+@media (max-width: 992px) {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  .dashboard-container {
+    height: 95%;
+  }
+  .ui-row-2 {
+    padding-top: 0px;
+  }
+  .header {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .page-display {
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    margin-bottom: 30px;
+  }
+  .page-display h1,
+  .page-display h2 {
+    text-align: center;
+  }
+  
+  .profile {
+    display: none;
+  }
+  .profile-small {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+  }
+  .profile-small svg {
+    width: 30px;
+    margin-right: 30px;
+    height: auto;
+    fill: dimgray;
+  }
+  .search {
+    display: none;
+  }
+}
+
+
+
+
+@media (max-width: 475px) {
+  .left-sidebar > div {
+    width: 35px;
+    height: 35px;
+  }
+  .left-sidebar > div > svg {
+    width: 20px;
+  }
+  .ui-row-1 {
+    padding: 30px 20px 20px 20px;
+  }
+  .profile-small svg {
+    margin-right: 15px;
+  }
+}
+
+@media (max-width: 460px) {
+  .featured-users > div {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .ui-row-1,
+  .ui-row-2 {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+}
+
+@media (max-width: 410px) {
+  .ui-row-1 {
+    padding: 30px 10px 20px 10px;
+  }
+  .profile-small svg {
+    width: 20px;
+    margin-right: 10px;
+  }
+  .logo-comp p {
+    letter-spacing: 1px;
+    margin-left: 7px;
+  }
+}
+
+@media (max-width: 390px) {
+  .featured-users > div > div:nth-child(1) > div:nth-child(2) > h3 {
+    font-size: 12pt;
+  }
+}
+
+@media (max-width: 375px) {
+  .featured-users > div > div:nth-child(2)::after {
+    right: unset;
+    bottom: -40px;
+    left: 0;
+  }
+  .featured-users > div {
+    margin-bottom: 75px;
+  }
+  .featured-users > div:nth-child(4) {
+    margin-bottom: 50px;
+  }
+}
+
+@media (max-width: 335px) {
+  .profile-small svg {
+    width: 20px;
+    margin-right: 5px;
+  }
+}
+
+
+
+
+
+
+
+
+h2 {
+  text-align: center;
+  color: #064e3b;
+  margin-bottom: 20px;
+}
+
+.mission-list {
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  gap: 20px;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.mission-card {
+  width: 100%;
+  background: #d1fae5;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.mission-card:nth-child(2) {
+  background: #bbf7d0;
+}
+
+.mission-card:nth-child(3) {
+  background: #86efac;
+}
+
+.mission-card h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #065f46;
+  margin-bottom: 8px;
+}
+
+.mission-card p {
+  font-size: 0.9rem;
+  color: #065f46;
+  margin-bottom: 6px;
+}
+
+/* Optional progress bar styling if needed later */
+.progress-bar {
+  width: 100%;
+  background: #e0f2f1;
+  border-radius: 10px;
+  height: 12px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #047857;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+/* Optional status label styling */
+.status-label {
+  font-size: 0.8rem;
+  color: #064e3b;
+  margin-bottom: 12px;
+}
+
+/* Optional button styling */
+.mission-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+  background-color: #047857;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.mission-btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Optional Scrollbar */
+.mission-list::-webkit-scrollbar {
+  height: 6px;
+}
+
+.mission-list::-webkit-scrollbar-thumb {
+  background: #9ae6b4;
+  border-radius: 10px;
+}
+
+/* Responsive: layout becomes horizontal on large screens */
+@media (min-width: 1024px) {
+  .mission-list {
+    flex-direction: row;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .mission-card {
+    min-width: 250px;
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
+/* Modal background (overlay) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* Modal content box */
+.modal-content {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: fadeInScale 0.3s ease-in-out;
+}
+
+/* Modal title */
+.modal-content h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: #047857;
+  margin-bottom: 20px;
+}
+
+/* Form labels */
+.modal-content label {
+  font-weight: 600;
+  color: #065f46;
+}
+
+/* Inputs and Textareas */
+.modal-content input[type="text"],
+.modal-content input[type="number"],
+.modal-content textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+  border-color: #047857;
+  outline: none;
+}
+
+/* Buttons */
+.modal-content button {
+  padding: 10px 16px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Save button */
+.modal-content button[type="submit"] {
+  background-color: #047857;
+  color: white;
+}
+
+.modal-content button[type="submit"]:hover {
+  background-color: #065f46;
+}
+
+/* Cancel button */
+.modal-content button[type="button"] {
+  background-color: #d1d5db;
+  color: #111827;
+}
+
+.modal-content button[type="button"]:hover {
+  background-color: #9ca3af;
+}
+
+/* Fade in animation */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Container for the button if needed */
+.button-container {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end; /* pushes button to the right */
+    margin-bottom: 20px; /* space from the top content */
+}
+
+/* Add Mission button styling */
+#addMissionModal + button, /* targets the button after modal in your HTML */
+.button-container button {
+    background: #4CAF50; /* nice green */
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* Hover effect */
+#addMissionModal + button:hover,
+.button-container button:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+}
+
+/* active/click effect */
+#addMissionModal + button:active,
+.button-container button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/*Delete Card*/
+.delete-btn {
+  background-color: #218149;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+  background-color: #79f37d;
+}
+
+
+/* Deadline label */
+label[for="deadline"] {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #065f46;
+  font-size: 1rem;
+}
+
+/* Deadline input (date picker) */
+input[name="deadline"] {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px 12px;
+  border: 2px solid #047857;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #064e3b;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+input[name="deadline"]:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 6px #10b981aa;
+}

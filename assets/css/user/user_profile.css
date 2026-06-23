@@ -1,0 +1,295 @@
+/* ===================================================
+   user_profile.css — Page-specific styles for user_setting.php (profile view)
+   Base/global styles are in /assets/css/base.css
+   =================================================== */
+
+h2 {
+  margin-bottom: 25px;
+  color: #E3F4E0;
+  font-size: 1.9rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* Layout for cards */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Card Base */
+.card {
+  background: linear-gradient(145deg, #b7d3b0, #a3c49d);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 64, 0, 0.12);
+  padding: 28px;
+  transition: all 0.35s ease;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 128, 0, 0.22);
+}
+
+/* Profile Card */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-card img {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 6px solid #2D4F2B;
+  object-fit: cover;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.profile-card img:hover {
+  transform: scale(1.05);
+  border-color: #D9E9CF;
+  box-shadow: 0 0 20px rgba(114, 227, 122, 0.5);
+}
+
+.profile-card button {
+  margin: 6px 0;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3a7d3d, #63b96a);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(58, 111, 67, 0.3);
+}
+
+.profile-card button:hover {
+  background: linear-gradient(135deg, #4fae56, #7ee38a);
+  transform: translateY(-2px);
+}
+
+/* Info Card */
+.info-card h3 {
+  font-size: 1.3rem;
+  color: #2D4F2B;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #2D4F2B;
+  padding-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 10px;
+  border-bottom: 1px solid rgba(45, 79, 43, 0.4);
+  transition: background 0.3s ease;
+}
+
+.info-row:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 15px;
+  color: #1C352D;
+  flex: 1;
+  font-weight: 500;
+}
+
+.info-value {
+  flex: 2;
+  font-size: 15px;
+  color: #1C352D;
+  text-align: right;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.edit-icon {
+  color: #2D4F2B;
+  cursor: pointer;
+  font-size: 18px;
+  margin-left: 10px;
+  opacity: 0.8;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.edit-icon:hover {
+  transform: scale(1.2);
+  color: #4fae56;
+  opacity: 1;
+}
+
+.save-btn {
+  background: none;
+  border: none;
+  color: #2e7d32;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 10px;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.save-btn:hover {
+  color: #4fae56;
+}
+
+input.edit-input {
+  width: 100%;
+  padding: 7px;
+  border-radius: 6px;
+  border: 1px solid #a4c8a4;
+  font-size: 14px;
+  background: #f3f9f3;
+  color: #1C352D;
+  transition: box-shadow 0.3s ease, border 0.3s ease;
+}
+
+input.edit-input:focus {
+  outline: none;
+  border-color: #4fae56;
+  box-shadow: 0 0 5px rgba(79, 174, 86, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .info-value {
+    text-align: left;
+    margin-top: 5px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+/* === Avatar Modal === */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.3s ease;
+}
+
+.modal-content {
+  background: rgba(45, 79, 43, 0.92);
+  border: 1px solid rgba(173, 255, 182, 0.25);
+  padding: 35px 40px;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+  color: #e9ffe7;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transform: scale(0.95);
+  animation: modalPopIn 0.35s ease forwards;
+}
+
+.modal-content h3 {
+  font-size: 1.7rem;
+  color: #c8f7d1;
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+  font-weight: 600;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 18px;
+  justify-items: center;
+}
+
+.avatar-option {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.avatar-option:hover {
+  transform: scale(1.08);
+}
+
+.avatar-option input[type="radio"] {
+  display: none;
+}
+
+.avatar-option img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.avatar-option input[type="radio"]:checked + img {
+  border-color: #D9E9CF;
+  box-shadow: 0 0 14px rgba(126, 252, 138, 0.8);
+  transform: scale(1.1);
+}
+
+.modal-content form div {
+  grid-column: 1 / -1;
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.close-btn {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #B6CEB4, #8cf7b2);
+  color: #2e4732;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(144, 238, 144, 0.4);
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: linear-gradient(135deg, #b3ffc0, #9af8a6);
+  transform: translateY(-2px);
+}
+
+@keyframes modalPopIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}

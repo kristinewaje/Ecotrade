@@ -1,0 +1,122 @@
+/* ===================================================
+   user_mission.css — Page-specific styles for mission.php
+   Base/global styles are in /assets/css/base.css
+   =================================================== */
+
+h2 {
+  text-align: center;
+  color: #A3DC9A;
+  margin-bottom: 20px;
+}
+
+.eco-mission-wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  gap: 20px;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.eco-card {
+  width: 100%;
+  background: #d1fae5;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.eco-card:nth-child(2) {
+  background: #bbf7d0;
+}
+
+.eco-card:nth-child(3) {
+  background: #86efac;
+}
+
+.eco-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #065f46;
+  margin-bottom: 8px;
+}
+
+.eco-reward-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #065f46;
+}
+
+.eco-progress-bar {
+  width: 100%;
+  background: #e0f2f1;
+  border-radius: 10px;
+  height: 12px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.eco-progress-fill {
+  height: 100%;
+  background-color: #047857;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.eco-status {
+  font-size: 0.8rem;
+  color: #064e3b;
+  margin-bottom: 12px;
+}
+
+.eco-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+  background-color: #047857;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.eco-btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Custom scrollbar for mission wrapper */
+.eco-mission-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.eco-mission-wrapper::-webkit-scrollbar-thumb {
+  background: #9ae6b4;
+  border-radius: 10px;
+}
+
+@media (min-width: 1024px) {
+  .eco-mission-wrapper {
+    flex-direction: row;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .eco-card {
+    min-width: 250px;
+    width: auto;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,213 @@
+/* ===================================================
+   info.css — Page-specific styles for information.php
+   Base/global styles are in /assets/css/base.css
+   =================================================== */
+
+h2 {
+  text-align: center;
+  color: #A3DC9A;
+  margin-bottom: 20px;
+}
+
+/* ===== Wrapper ===== */
+.eco-info-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+  background-color: #E8FFD7;
+}
+
+/* ===== Header ===== */
+.eco-info-header {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  background-color: #3E5F44;
+  color: #E8FFD7;
+  padding: 1.5rem;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ===== Section Cards ===== */
+.eco-info-section {
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 6px solid #5E936C;
+}
+
+.eco-info-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.eco-info-section h2 {
+  color: #3E5F44;
+  margin-bottom: 0.75rem;
+  font-size: 1.3rem;
+}
+
+.eco-info-section h3 {
+  margin-top: 1rem;
+  color: #5E936C;
+  font-size: 1.1rem;
+}
+
+/* Environmental Impact */
+.about ul {
+  list-style: none;
+  margin-top: 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #93DA97;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #1b1b1b;
+  font-weight: 500;
+  max-width: 300px;
+  width: 100%;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.about {
+  margin-bottom: 2rem;
+}
+
+/* ===== Steps ===== */
+.eco-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.eco-steps .step {
+  background-color: #93DA97;
+  padding: 1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  color: #222;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.eco-steps .step span {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #3E5F44;
+  margin-right: 0.5rem;
+}
+
+.eco-steps .step small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: normal;
+}
+
+/* ===== Reminders ===== */
+.eco-reminders {
+  list-style: none;
+  padding: 0;
+}
+
+.eco-reminders li {
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ===== Contact ===== */
+.eco-contact {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.eco-contact li {
+  margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+}
+
+.contact a {
+  color: #5E936C;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Footer ===== */
+.eco-info-footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #5E936C;
+  color: #E8FFD7;
+  font-size: 0.9rem;
+  border-radius: 20px 20px 0 0;
+  margin-top: 1.5rem;
+}
+
+/* Get Started Card */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+  color: #2d6a4f;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.card p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card li {
+  margin: 0.6rem 0;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .eco-info-header {
+    font-size: 1.6rem;
+    padding: 1rem;
+  }
+
+  .eco-info-section {
+    padding: 1rem;
+  }
+
+  .eco-info-section h2 {
+    font-size: 1.1rem;
+  }
+}
